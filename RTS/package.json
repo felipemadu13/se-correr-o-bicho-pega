@@ -1,0 +1,20 @@
+{
+  "name": "lagoa-de-maio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.js && node test-negocios.js && node test-mapa.js",
+    "build": "node build.js",
+    "modelos": "node export-bicheiros.js && node elenco.mjs",
+    "interface": "node check-batalha.js && node check-bicheiros.js && node check.js && node check-graphics.js && node check-tv.js && node check-negocios.js && node check-music.js"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "esbuild": "^0.25.10",
+    "playwright-core": "^1.51.1",
+    "three": "^0.170.0"
+  }
+}

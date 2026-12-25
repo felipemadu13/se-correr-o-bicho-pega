@@ -1,0 +1,102 @@
+/* A câmera da cidade fica visível entre as duas faixas da transmissão. */
+body.duelo #hud,body.duelo #map,body.duelo #notice{visibility:hidden}
+#confronto{position:fixed;inset:0;z-index:40;isolation:isolate;touch-action:manipulation;overflow:hidden;background:linear-gradient(#061b24ce 0%,#061c23a0 13%,#071b2214 32%,transparent 53%,#06151d15 64%,#041921c7 87%,#03141ded 100%);color:#fff1cf}
+#confronto[hidden],.impact[hidden]{display:none}
+.cinema{position:relative;height:100%;margin:auto;width:min(100%,1140px)}
+.matchup{position:absolute;top:clamp(12px,3vh,35px);left:50%;transform:translateX(-50%);width:min(93%,815px);text-align:center}
+.location{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 6px 13px;color:#fff5d9;text-transform:uppercase;text-shadow:0 2px 4px #08141edb}
+.location span,.role,.force span,.impact span{font:700 15px/1.12 Label;letter-spacing:.105em;text-transform:uppercase}
+.location span{color:#ffd16f;border-right:1px solid #fae29c9a;padding:2px 14px 2px 0;letter-spacing:.14em}
+.location strong{font:400 clamp(23px,3.4vh,34px)/1.16 Title;letter-spacing:.037em}
+.combatants,.squad,.role,.counts,.reel{display:flex;align-items:center}
+.combatants{justify-content:center;gap:10px;filter:drop-shadow(0 6px 12px #0b141b65)}
+.squad{border-radius:9px;position:relative;flex:1;min-width:0;gap:15px;background:linear-gradient(140deg,#193f47fa,#07232bf7);padding:10px 16px 10px 13px;border:1px solid #f9e0ac55;box-shadow:inset 4px 0 var(--side);text-align:left}
+.squad-1{flex-direction:row-reverse;text-align:right;box-shadow:inset -4px 0 var(--side);padding:10px 13px 10px 16px}
+.squad.attacking{color:#fff1cf;border-color:#ffe39d;box-shadow:inset 0 -4px var(--side),0 0 13px #e4a84665;background:linear-gradient(125deg,#306367,#0f323d)}
+.crest{flex:none;width:clamp(56px,9.6vh,88px);aspect-ratio:1;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#f4c588,var(--side));border:2px solid var(--side);outline:1px solid #fff2cc55;outline-offset:2px}
+.crest img{display:block;width:100%}
+.crest svg{width:58%;height:58%;color:#324133}
+.stats{flex:1;min-width:0}
+.role{color:#d1e6d7;gap:6px}
+.role i{border-radius:50%;width:11px;height:11px;background:var(--side);border:1px solid #fff9dfb8}
+.stats strong{display:block;font:400 clamp(21px,3.4vh,30px)/1.15 Title;letter-spacing:.02em;text-transform:uppercase;margin:3px 0 5px}
+.counts{font:700 18px/1 Label;gap:5px;font-variant-numeric:tabular-nums}
+.counts svg{width:17px;height:17px;color:#e9dcbc}
+.counts svg:not(:first-child){margin-left:7px}
+.counts em{margin:0;color:#ffd080;white-space:nowrap;font-style:normal}
+.squad-1 .role,.squad-1 .counts{justify-content:flex-end}
+.force{display:grid;gap:3px;text-align:center;width:22%;padding:3px 0;border-left:1px solid #fcf3cd38}
+.squad-1 .force{border-left:none;border-right:1px solid #fcf3cd38}
+.force b{font:400 clamp(32px,6.1vh,56px)/1.12 Title;color:var(--sun)}
+.force span{font-size:13px;color:#e8dac2}
+.versus{font:700 37px/.9 Label;text-shadow:0 3px 5px #0b2130;width:35px;color:#fff6da}
+.narrative{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,725px);text-align:center}
+.report{display:grid;justify-items:center;gap:8px;text-shadow:0 2px 6px #00161f,0 1px 2px #00161f}
+.report strong{font:400 clamp(25px,4.55vh,46px)/1.16 Title;letter-spacing:.02em;text-transform:uppercase;color:#ffda82;text-wrap:balance}
+.report span{font:600 clamp(15px,2.23vh,20px)/1.25 Body;text-wrap:balance}
+.reel{width:min(100%,580px);gap:16px;margin:clamp(13px,2.44vh,24px) auto 0}
+.reel button{padding:7px 14px;min-height:38px;font:700 16px Label;letter-spacing:.02em;background:#102d35db;border:1px solid #e7dfb857}
+.reel button:hover{background:#224a53}
+.reel [data-scene=advance]{background:#ffd06b;color:#182d34}
+.reel [data-scene=advance]:hover{background:#ffe098}
+.progress{height:4px;background:#f4edd346;flex:1;overflow:hidden;border-radius:3px}
+.progress i{display:block;height:100%;background:#ffca62;transform-origin:0 50%}
+.impact{position:absolute;top:36%;transform:translateX(-50%);text-align:center;background:#942e1cf5;border:1px solid #ffcc8f85;border-radius:7px;color:#fff8dd;padding:7px 14px;box-shadow:0 5px 14px #121c2680;pointer-events:none}
+.impact.left{left:30%}.impact.right{left:70%}
+.impact{width:max-content;max-width:40%}
+@media(min-aspect-ratio:3/2) and (min-width:960px){.impact.left:not(.summary){left:10%}.impact.right:not(.summary){left:90%}.impact:not(.summary){top:44%}}
+@media(max-aspect-ratio:3/2) and (min-width:760px){.impact:not(.summary){top:25%}}
+.impact b{font:700 23px/1.16 Label;display:block}
+.impact.blocked{background:#103c39f7;border-color:#8eeec5a3}
+.impact.summary{top:65%;max-width:45%;padding:8px 16px}
+.impact span{display:block;margin-bottom:3px;color:#ffdbac;font-size:13px}
+.impact.blocked span{color:#b4ebd7}
+.record-fight{padding:9px 0;border-block:1px solid #eac78838;margin:8px 0}
+.record-fight>div{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#ffda87}
+.record-fight button{padding:6px 12px;font:700 16px Label}
+.record-fight p,.review-panel .record-fight p{font-size:14px;color:#d1dfd5;margin:5px 0 0}
+@media(max-width:759px){
+ .matchup{top:max(13px,env(safe-area-inset-top));width:96%}
+ .location{gap:10px;padding-bottom:10px}.location strong{font-size:23px}.location span{font-size:14px;padding-right:10px}
+ .combatants{gap:4px}.versus{width:16px;font-size:25px}
+ .squad,.squad-1{display:grid;grid-template-columns:41px minmax(0,1fr);padding:12px 8px;gap:8px 6px;text-align:left;box-shadow:inset 0 3px var(--side);align-items:center}
+ .squad .role,.squad .counts{justify-content:flex-start}
+ .role{font-size:12px;letter-spacing:.025em;gap:3px}
+ .role i{width:8px;height:8px}
+ .stats{display:contents}.stats strong{font-size:clamp(16px,4.7vw,22px);grid-area:2/2;margin:0;line-height:1.13}
+ .crest{width:38px;grid-row:1/3}
+ .counts{grid-area:3/1/4/3;font-size:15px;gap:3px;padding:4px 0 2px}
+ .counts svg{width:14px;height:14px}.counts svg:not(:first-child){margin-left:3px}
+ .force,.squad-1 .force{grid-column:1/3;width:auto;display:flex;align-items:center;justify-content:center;flex-direction:row-reverse;gap:9px;border:0;border-top:1px solid #fff1db36;padding:7px 0 0}
+ .force b{font-size:26px}.force span{font-size:13px}
+ .impact.left{left:25%}.impact.right{left:75%}
+ .impact,.impact.summary{padding:6px 9px;max-width:47%}.impact{top:34%}.impact.summary{top:63%}
+ .impact b{font-size:18px}.impact span{font-size:12px}
+ .reel{gap:10px;margin-top:16px}.reel button{font-size:15px;padding:8px 11px;min-height:41px}
+ .report strong{font-size:clamp(21px,6.6vw,28px)}.report span{font-size:15px}
+}
+@media(max-height:660px){
+ .matchup{top:8px}.location{padding-bottom:6px}.location strong{font-size:20px}
+ .crest{width:38px}.squad{padding:8px;gap:5px}
+ .stats strong{font-size:17px;margin:1px 0}.counts{font-size:15px}
+ .role{font-size:12px}
+ .narrative{bottom:9px}.report{gap:3px}.report strong{font-size:21px}.report span{font-size:14px}
+ .reel{margin-top:9px}.reel button{min-height:33px}
+ .impact b{font-size:16px}.impact.summary{top:60%;padding:4px 8px}
+ .impact span{display:none}
+}
+@media(max-height:525px){
+ .crest,.role,.location span,.versus,.force span,.impact:not(.summary){display:none}
+ .matchup{width:min(96%,570px)}.location{padding-bottom:4px}.location strong{font-size:17px}
+ .squad,.squad-1{display:flex;padding:5px 10px;gap:8px}
+ .stats{display:flex;align-items:center;gap:8px;justify-content:space-around;flex-wrap:wrap}
+ .counts{padding:0}.force,.squad-1 .force{padding:0;border:0;width:25px}
+ .force b{font-size:23px}.reel{margin-top:4px}.reel button{padding:4px 10px;font-size:14px}
+ .report strong{font-size:18px}.report span{font-size:13px}
+ .impact.summary{top:57%}
+}
+#confronto.still .progress i{transform:scaleX(1)!important}
+@media(prefers-reduced-motion:no-preference){
+ .impact:not([hidden]),.report strong{animation:entrada-batalha .19s ease-out}
+ @keyframes entrada-batalha{from{opacity:.35;scale:.87}to{opacity:1;scale:1}}
+}

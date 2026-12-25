@@ -1,0 +1,47 @@
+.mixer{display:grid;gap:12px;margin:18px auto}
+.mixer label{display:grid;grid-template-columns:58px 1fr 50px;align-items:center;gap:10px;color:var(--soft)}
+.mixer input{accent-color:var(--sun);width:100%}.mixer output{text-align:right}
+
+
+.ledger,.enterprise,.networks{display:flex;align-items:center;gap:16px}
+.ledger{justify-content:space-between;border-block:1px solid #e1e9bd44;padding:12px 0}
+.ledger strong{font:400 24px Title}
+.enterprise{padding:13px 12px;border-bottom:1px solid #64808273;position:relative;background:linear-gradient(90deg,#fff1cd0b,transparent)}
+.enterprise:before{content:'';width:4px;height:60%;position:absolute;left:0;background:var(--sector);border-radius:4px}
+.shopmark{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;color:var(--sector);background:#102831}
+.shopmark svg{width:28px;height:28px}
+.enterprise .details{flex:1}.enterprise .details small,.networks small{margin:0 0 3px;color:var(--sector);font-size:13px}
+.enterprise .details b{font-size:18px}.enterprise .details p,.enterprise .details em{margin:3px 0 0;font-size:14px}
+.deal{display:grid;min-width:177px;gap:4px;text-align:center;max-width:185px}.deal .primary{font-size:17px;padding:9px 8px}
+.deal small{font-size:12px;margin-top:2px}
+.yield{color:#93e1be}
+.networks{display:grid;grid-template-columns:repeat(6,1fr);padding:15px 0 20px;text-align:center}
+.networks div div{display:flex;gap:3px;padding:5px 0}.networks i{height:6px;flex:1;background:#315259;border-radius:2px}
+.networks i.held{background:var(--sector)}.networks b{font-size:14px}
+#notice{pointer-events:none;max-width:480px}
+@media(max-width:700px){
+ .ledger{gap:8px;flex-wrap:wrap}.ledger strong{font-size:16px}.ledger small{font-size:11px}
+ .networks{grid-template-columns:repeat(3,1fr);gap:10px}
+ .enterprise{display:block;padding:12px 8px 12px 14px}
+ .enterprise:before{top:13px;height:36px}.shopmark{display:none}
+ .deal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px;max-width:none}
+ .deal .primary{font-size:15px}.enterprise .details b{font-size:16px}.enterprise .details p{font-size:13px}
+ .enterprise .details small{font-size:12px}.deal small{font-size:11px}
+ .dialog.big{width:100%;min-width:0}.veil{grid-template-columns:minmax(0,1fr)}
+}
+
+/* O letreiro da abertura usa as cores do estúdio. */
+.cover{background:radial-gradient(ellipse at 16% 14%,#205651,#10383c 50%,#071f2a)}
+.stamp{display:flex;gap:12px;align-items:center;font:700 clamp(14px,1.2vw,19px) Label;letter-spacing:.16em;color:#fdd17c}
+.stamp:before{content:'';width:33px;height:13px;transform:skew(-22deg);background:linear-gradient(90deg,#ed6035 26%,transparent 26% 36%,#f9b03b 36% 62%,transparent 62% 72%,#f1e0a4 72%)}
+h1 span{text-shadow:0 2px #ce5528,0 5px #b54023,3px 8px #092128}
+h1{line-height:1.06;letter-spacing:-.008em}
+.portrait,.me .face,.roster .face{border-radius:50%;overflow:hidden}
+.portrait{outline-offset:3px;flex:none}.chosen{padding-left:5px}
+.place{font-family:Title;letter-spacing:.035em;text-shadow:1px 2px #9d4326,1px 4px 6px #071f2a}
+.place span{text-shadow:1px 1px 4px #071f2a}.action{position:relative;overflow:hidden}
+.action:not(:disabled):hover:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--sun)}
+@media(max-width:759px){
+ .cover{background:linear-gradient(140deg,#082830ee 0 28%,#082830bc 55%,#082830f2)}
+ .front{max-width:335px}.stamp{font-size:14px}
+}
