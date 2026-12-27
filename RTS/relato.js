@@ -31,7 +31,7 @@ export function relato(icon){
     <div class="crest">${avatar}</div>
     <div class="stats"><div class="role"><i></i>${title}</div><strong>${sideName(g,k)}</strong>
      <div class="counts"></div></div>
-    <div class="force"><b>–</b><span>Dano</span></div>
+    <div class="force"><b>–</b><span>Força</span></div>
    </div>`
   }
   const area=wards[e.id].name
@@ -87,7 +87,7 @@ export function relato(icon){
    impact.classList.toggle('summary',result)
    impact.classList.toggle('blocked',result?lossLabel(e,k)==='Sem perdas':moment!=='militia'&&!n)
    impact.innerHTML=result?`<span>${sideName(g,k)}</span><b>${lossLabel(e,k)}</b>`:
-    moment==='militia'?'<b>+'+b.mil+' de dano</b>':
+    moment==='militia'?'<b>−'+((role?b.defenderLoss:b.attackerLoss)?.militia??b.mil)+' pela milícia</b>':
     !n?'<b>'+(role&&b.shield?'Escudo':'Sem dano')+'</b>':'<b>'+n+' de dano</b>'
   }
   updateSide(e.who,0);updateSide(e.to,1)
@@ -96,18 +96,18 @@ export function relato(icon){
    title=outcome(g,e)
    const extra=[]
    if(b.shield)extra.push('Agripino bloqueou o ataque')
-   if(b.mil)extra.push('Milícia +'+b.mil+' de dano a cada lado')
-   if(b.intervention>=0)extra.push('Intervenção de '+sideName(g,b.intervention))
+   if(b.mil)extra.push(b.attackerLoss?'Baixas pela milícia · '+b.attackerLoss.militia+' × '+b.defenderLoss.militia:'Milícia +'+b.mil+' de dano a cada lado')
+   if(b.intervention>=0)extra.push('Intervenção de '+sideName(g,b.intervention)+(b.attackerLoss?' · '+b.attackerLoss.influence+' × '+b.defenderLoss.influence:''))
    const points=awards(g,e)
    if(points)extra.push(points)
    sub=extra.join(' · ')||'Nenhum ponto concedido'
   }else if(moment==='ready'){
    title=a+' ataca '+(e.to<0?'a milícia':d)
    sub=b.intervention>=0?'Intervenção de '+sideName(g,b.intervention)+' · +1 de dano para cada lado':
-    e.to<0?'Ataque direto à milícia':initial.mil?'A milícia também está na praça':e.type==='repeat'?'Segundo ataque de Simone':'Os dois lados agem antes da retirada das peças.'
+    e.to<0?'Atacar a milícia não rende pontos':initial.mil?'A milícia também está na praça':e.type==='repeat'?'Segundo ataque de Simone':'Os dois lados agem antes da retirada das peças.'
   }else if(moment==='militia'){
    title='A milícia atinge os dois lados'
-   sub='+'+b.mil+' de dano aos capangas de cada grupo'
+   sub='Até '+b.mil+' de dano aos capangas sobreviventes de cada grupo'
   }else if(moment==='attack'){
    title=b.shield?'Escudo de '+d:b.hit?a+' causa '+b.hit+' de dano':'Ataque sem dano'
    sub='Dado'+(b.attackRoll.length>1?'s':'')+' de ataque · '+damageLabel(b,false,initial.units[e.who])

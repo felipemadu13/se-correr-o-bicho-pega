@@ -35,7 +35,10 @@ for(const w of wards){
  w.links=w.sides.filter(id=>id>=0).sort((a,b)=>a-b)
 }
 export const homes=[0,8,12,4]
+// Quatro famílias começam com três saídas e distâncias 2, 3 e 4 até as bases rivais.
+export const startingHomes=count=>count===4?[1,10,12,5]:homes
 export const colors=['#ffce41','#ff5047','#43455c','#fff8de']
+export const militiaColor=0x777466
 export function inside(x,z,w){
  let yes=false
  for(let i=0,j=w.poly.length-1;i<w.poly.length;j=i++){

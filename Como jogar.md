@@ -1,8 +1,8 @@
 # Se Correr o Bicho Pega — Lagoa de Maio, 1987
 
-No Windows, abra **[Jogar.exe](Jogar.exe)** para ouvir a abertura automaticamente. O executável usa uma janela do Chrome ou Edge com um perfil dedicado ao jogo. Ele abre o Jogar.html da mesma pasta quando disponível e tem uma cópia incorporada para funcionar sozinho. Para manter os salvamentos no mesmo lugar, mantenha os arquivos juntos.
+[Jogue no navegador](https://felipemadu13.github.io/se-correr-o-bicho-pega/). A música começa na abertura quando o navegador permite. Se a trilha não tocar, clique na tela ou pressione Enter.
 
-Para retomar uma partida salva pelo navegador comum, abra **Jogar.html** no mesmo navegador e perfil usados antes. O executável usa o mesmo perfil do atalho Jogar com som.cmd e tem salvamentos separados do navegador comum. O jogo funciona sem internet, para uma pessoa contra uma a três famílias controladas pelo computador. Todo o dinheiro é fictício.
+Para retomar uma partida salva, abra o jogo no mesmo endereço, navegador e perfil. Para jogar offline, baixe [Jogar.html](Jogar.html). No Windows, você também pode usar [Jogar com som.cmd](Jogar%20com%20som.cmd) na mesma pasta. O atalho usa um perfil separado, com salvamentos próprios. O jogo é para uma pessoa contra uma a três famílias controladas pelo computador. Todo o dinheiro é fictício.
 
 ## Mapa hexagonal
 
@@ -20,9 +20,11 @@ Na placa do bairro, as bolinhas mostram as famílias presentes, o primeiro núme
 
 Use o botão da **lua** para acender as luzes da cidade e o do **sol** para voltar ao dia. Você pode alternar a iluminação na abertura ou durante a partida, sem gastar ações. A preferência fica salva nesse navegador. Com a opção de reduzir movimento do sistema ativada, o mar e os barcos ficam imóveis e as ações aparecem sem animação.
 
+A milícia de Eurico é representada por um policial uniformizado de 1987, com base cinza neutra, distinta das famílias. O modelo aparece no mapa e nas animações dos confrontos; a mudança visual não altera as regras.
+
 ## Batalhas na praça
 
-Ao atacar, a câmera se aproxima do bairro em disputa. O atacante avança pela esquerda e a defesa responde pela direita. Os cartões mostram o dano causado. Depois da resposta, as peças perdidas saem da praça e o painel informa quem controla o bairro e os pontos recebidos. O escudo, a intervenção de Sandra e a milícia podem alterar o resultado.
+Ao atacar, a câmera se aproxima do bairro em disputa. O atacante avança pela esquerda e a defesa responde pela direita. Os cartões mostram a força de cada lado. O histórico separa as baixas diretas das causadas pela intervenção e pela milícia. Depois da resposta, as peças perdidas saem da praça e o painel informa quem controla o bairro e os pontos recebidos. O escudo, a intervenção de Sandra e a milícia podem alterar o resultado.
 
 Use **Pausar** ou a barra de espaço para examinar a cena. **Ver resultado** avança até as perdas e **Esc** encerra a cena atual. Para rever uma batalha recente, abra **Placar**, vá ao histórico e clique em **Rever**. A reprise usa o mesmo resultado, sem gastar ações. Batalhas anteriores à atualização permanecem no histórico sem reprise. Com a redução de movimento ativada no sistema, o jogo mostra um quadro fixo do resultado.
 
@@ -34,11 +36,11 @@ Em **Movimentos**, escolha **Repouso**, **Seleção**, **Vitória**, **Derrota**
 
 Clique em **Escolher** na ficha ou diretamente no cartão da seleção para definir seu personagem. Durante a partida, clique no retrato no canto superior esquerdo para consultar sua habilidade, girar o personagem e ver quantos bairros e capangas você tem. Nenhuma dessas consultas gasta ações.
 
-![Os nove personagens](Personagens/Personagens-3D.jpg)
+![Os nove personagens](RTS/bicheiros-3d/Elenco.jpg)
 
-A pasta [Personagens](Personagens) contém nove arquivos GLB de corpo inteiro. Cada modelo tem esqueleto, cinco clipes e controles para expressões faciais. Os pés permanecem apoiados durante os gestos. A iluminação, o fundo e a base são próprios do visualizador do jogo.
+Os nove modelos 3D dos bicheiros estão em [RTS/bicheiros-3d](RTS/bicheiros-3d). Os modelos dos capangas, da milícia e dos bairros ficam em [RTS/modelos](RTS/modelos).
 
-O HTML funciona offline. Ele inclui os retratos e gera os modelos sob demanda. Para editar o elenco, use [bicheiros.js](RTS/bicheiros.js) e os módulos de modelagem em [Nelsinho](RTS/Nelsinho). Na pasta RTS, com as dependências instaladas e o Chrome disponível, execute `npm run modelos` para gerar os GLBs e os retratos. Em seguida, execute `npm run build` para incorporar o resultado ao jogo.
+Os modelos e os retratos estão incorporados ao HTML. Se você substituir os modelos, execute `node elenco.mjs` na pasta RTS com as dependências instaladas e o Chrome disponível para atualizar os retratos. Em seguida, execute `npm run build` para atualizar o jogo.
 
 ## Capangas
 
@@ -52,13 +54,17 @@ O jogo monta as três variações a partir de [capanga.js](RTS/capanga.js). Subs
 
 Os efeitos de seleção, compra, recrutamento, movimento, confronto, giro e saída das bolas usam recortes das duas gravações do projeto. A música baixa por um instante para dar destaque ao giro e aos impactos.
 
-Se o navegador aguardar interação ao abrir o HTML, pressione **Enter** ou toque na abertura. Durante a partida, pressione **Espaço** para ajustar os volumes de trilha e efeitos separadamente. **Pausar trilha** mantém os efeitos e **Desligar som** silencia tudo. O navegador guarda suas preferências.
+O jogo tenta tocar a abertura assim que o arquivo é aberto. Se o navegador pedir uma interação, toque na tela ou pressione **Enter**. No Windows, use **Jogar.exe** para iniciar com reprodução automática no perfil do jogo. Durante a partida, pressione **Espaço** para ajustar os volumes de trilha e efeitos. **Pausar trilha** vale até reabrir o jogo. Os volumes e a opção **Desligar som** ficam salvos.
 
 ## Turnos e rodadas
 
-O jogo é uma estratégia por turnos (TBS). Você tem três ações por turno: recrutar capangas, instalar máquinas, mover um grupo, atacar ou comprar negócios. Uma vez por rodada, pode gastar um prestígio para recuperar uma ação. Movimentos e ataques são resolvidos assim que você os confirma.
+Cada família tem três ações por turno. Recrute capangas, instale máquinas, mova um grupo, ataque ou compre negócios. Uma vez por rodada, use **+1 ação** para gastar um prestígio antes da última ação. Movimentos e ataques são imediatos.
 
-Use **Encerrar turno** quando concluir suas decisões, mesmo que ainda tenha ações. Cada rival joga seu turno em sequência. Depois que todos jogarem, acontece a contabilização de renda e o Bicho. Concluído o sorteio, começa uma nova rodada e você recebe três ações. Ações não usadas não acumulam. Você pode pular a exibição das jogadas rivais e conferir o resumo.
+Em novas partidas de quatro famílias, as bases são Farol (amarelo), Praia Brava (vermelho), Barra Sul (preto) e Caju (branco). Cada uma tem três saídas e fica a duas, três e quatro casas das outras bases. Partidas com duas ou três famílias e jogos salvos continuam com suas bases anteriores.
+
+Cada movimento leva um grupo a um bairro vizinho. O mesmo grupo pode se mover novamente no turno se você gastar outra ação ou usar um movimento gratuito. Essa regra também vale para os rivais.
+
+O turno termina assim que você gastar a terceira ação, ou a quarta se tiver usado prestígio. Compras fecham o painel de negócios automaticamente ao esgotar as ações. Use **Encerrar turno** se quiser parar antes. Ações gratuitas não reduzem o saldo e precisam ser usadas antes de esgotar as ações. Cada rival joga em sequência. Você pode pular a exibição das jogadas e conferir o resumo. Após a contabilização e o Bicho, a nova rodada começa com três ações. Ações não usadas não acumulam.
 
 Não há cronômetro, recarga automática de ações ou movimentação autônoma da IA enquanto você decide. Abrir painéis e deixar a tela parada não altera a partida. As escolhas de aposta, palpite e continuação do sorteio também aguardam sua confirmação.
 
@@ -79,11 +85,25 @@ Não há cronômetro, recarga automática de ações ou movimentação autônoma
 
 ## Controle, combate e economia
 
-Uma família sozinha com capangas ou máquinas controla o bairro. A presença rival o torna disputado e bloqueia novas alocações. Recrutar custa R$ 2 por capanga e instalar máquinas custa R$ 5 cada. Deixe alguém na origem para manter o controle ao mover seu grupo.
+Controle um bairro mantendo um capanga e nenhuma peça adversária nele. Uma máquina sem guarda não controla território, não permite recrutar e não gera renda. Permanece no mapa e pode ser destruída. Se outra família entrar, a presença da máquina mantém a disputa até que o conflito seja resolvido.
 
-O ataque aplica os danos dos dois lados simultaneamente. Cada lado pode causar 0, 1 ou 2 danos com chances iguais antes dos modificadores. O efetivo limita o dano. Capangas caem antes das máquinas. Causar mais dano vale um ponto na trilha; eliminar a presença do alvo vale mais dois. Poderes de personagens, negócios, milícia e intervenção podem modificar o combate.
+Recrutar custa R$ 2 por capanga e instalar máquinas custa R$ 5 cada. Há três vagas de máquina por bairro. Use **Recrutar** para capangas e **Máquina** para máquinas. Cada tipo gasta uma ação. Dois capangas e uma máquina custam R$ 9 e duas ações.
 
-Ao final da rodada, cada capanga rende R$ 1, cada máquina R$ 3, mais a renda dos negócios. Sem capangas na contabilização, chega um de reserva. Quem perde todas as tropas e bairros pode recrutar na base e recebe um piso de caixa de R$ 2 ao começar seu turno.
+A força básica é de 0, 1 ou 2 com chances iguais. O número de capangas limita a força. Os golpes diretos são simultâneos e retiram primeiro capangas e depois máquinas. Uma máquina sozinha não contra-ataca. O efeito de Sandra e depois o da milícia atingem os capangas sobreviventes sem conceder crédito de eliminação aos combatentes.
+
+Contra uma família, o atacante recebe 1 ponto se sua força superar a defesa e mais 2 se retirar por dano próprio a última peça rival do bairro. Em combate direto contra a milícia, um acerto a remove e o ataque não dá pontos.
+
+Ao final da rodada, cada capanga rende R$ 1, cada máquina com guarda rende R$ 3 e os negócios pagam os benefícios indicados. As rendas e os bônus de todos são calculados antes da chegada de reservas. Quem estiver sem capangas recebe um de reserva. Sem tropas nem bairros, é possível recrutar na base e receber um piso de R$ 2 no início do turno.
+
+## Poderes dos bicheiros
+
+- **Eurico** paga R$ 1 e uma ação por milícia. Cada bairro sob seu controle com capanga e milícia rende 1 ponto, até 2 por rodada.
+- **Sandra** marca o próximo confronto entre duas outras famílias com capangas no bairro. Em duelos, ativa quando Sandra defende. A intervenção acrescenta até uma baixa de capanga a cada lado. Se não sobrar nenhum dos capangas envolvidos, ela recebe 3 pontos.
+- **Chicão** rola dois dados ao atacar e recebe 3 pontos extras ao retirar diretamente quatro ou mais peças rivais. **Dona Beth** rola dois na defesa com capangas e recebe 1 ponto ao se defender sem perdas.
+- **Simone** pode repetir um ataque contra família por R$ 5, sem ação, imediatamente após o ataque normal. Vitórias consecutivas no turno rendem 2 extras a partir da segunda. Empate, derrota, combate com a milícia e fim do turno encerram a sequência.
+- **Tieta** ganha 1 prestígio se eliminar diretamente o último capanga rival do bairro. Trocar 2 prestígios por 1 na trilha reduz o total em 3, mas permite antecipar o encerramento.
+- **Ceará** paga R$ 3 a menos no mercado e recebe 5 na trilha na primeira vez que completar cada cor. **Nilton** ganha R$ 3 por rodada e 1 ponto por negócio comprado.
+- **Nelsinho** espia a primeira bola e ganha 3 pontos por acerto.
 
 ## Negócios
 
@@ -91,7 +111,7 @@ Abra **Negócios** para comparar as três empresas à venda. O painel informa o 
 
 Em **Suas empresas**, confira os benefícios ativos e os já usados. A renda e o prestígio recorrentes entram no fim da rodada. O Castor Esporte Clube rende 1 de prestígio por rodada e vale 2 pontos finais. O Bar do Madureira dá 1 de prestígio ao comprar e vale 3 pontos finais. A Jamelli Motors dá um movimento gratuito uma vez e vale 3 pontos. O Barreto Táxi renova o movimento a cada rodada.
 
-A Laticínios Aires permite converter até três capangas adversários uma vez por rodada. Na compra em bairro disputado, a escolha do rival já usa a conversão da rodada. Para usar depois, selecione um bairro disputado, abra **Negócios** e procure **Converter** em **Suas empresas**. Não custa outra ação. Na aquisição de uma empresa rival, a renda e os efeitos recorrentes acompanham a empresa. Os efeitos de uso único ficam com quem fez a compra original.
+A **Igreja de São Romário** converte até três rivais no ato da compra. A **Laticínios Aires** também permite apenas uma conversão de até três. Escolha o alvo ao comprar ou clique em **Guardar**. Para usar depois, selecione um bairro com capangas seus e do rival e abra **Negócios**. A conversão guardada não custa ação nem se renova. Na aquisição de uma empresa rival, a renda e os efeitos recorrentes acompanham a empresa. Os efeitos de uso único ficam com o comprador original.
 
 Cada rede de quatro empresas da mesma cor pode incluir uma coringa. Redes vermelhas e azuis dão 5 pontos, amarelas e pretas dão 10, verdes e rosas dão 15. O jogo aplica as coringas às redes de maior valor que podem ser completadas.
 
@@ -103,9 +123,11 @@ O globo começa com 25 bolas numeradas, dez delas listradas. Sai uma bola por pa
 
 A revelação mostra o número, o animal e o tipo de cada bola. **Pular animação** ou **Esc** exibe o resultado imediatamente. A aposta e o pagamento ficam salvos mesmo se você fechar a janela durante a transmissão. Quem acerta recebe a banca mais o valor apostado. Se ninguém acertar, a banca acumula.
 
-Atingir 15 pontos na trilha sinaliza a última rodada. Todos concluem seus turnos, a contabilização e o Bicho. A soma final considera trilha, prestígio, negócios, redes e classificação de caixa e bairros. O placar detalha cada categoria.
+Atingir 15 pontos na trilha sinaliza a última rodada. Todos concluem seus turnos, a contabilização e o Bicho. A soma final considera trilha, prestígio, negócios, redes e classificação de caixa e bairros. O placar detalha cada categoria. Cada prestígio vale dois pontos. Desempate pela trilha e depois por quem chegou primeiro a 15. Persistindo empate, os líderes compartilham a vitória.
 
 ## Salvamento e projeto
+
+Ao continuar uma partida antiga, as peças são preservadas. Em bairros com mais de três máquinas, no máximo três com guarda por família geram renda. A conversão disponível da Laticínios passa a ter um uso. Para Ceará, as redes ainda completas são usadas para estimar as cores já pontuadas, pois o salvamento antigo registra só a quantidade.
 
 A partida TBS é salva no armazenamento local do navegador. Use o mesmo navegador, perfil e caminho para continuar. O salvamento usa uma chave própria; partidas da versão anterior em tempo real não são carregadas como partidas por turnos.
 

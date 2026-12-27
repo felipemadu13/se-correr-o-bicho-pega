@@ -75,6 +75,22 @@ try{
  await page.close()
  console.log('Ataque, defesa, perdas, reprise e retomada OK')
 
+ // No último ataque, a cena do jogador ainda deve preceder as jogadas rivais.
+ {
+  const f=structuredClone(g);f.players[0].orders=1
+  const expected=structuredClone(f)
+  order(expected,0,'attack',0,1,1)
+  assert(expected.review)
+  assert.equal(expected.visuals[0].who,0)
+  const t=await open(f)
+  await t.click('attack');await t.phase('ready');await t.pause()
+  assert.deepEqual(await t.save(),expected)
+  await t.end()
+  await t.page.locator('.review-panel').waitFor()
+  assert.deepEqual(await t.save(),expected)
+  await t.page.close()
+  console.log('Ataque como última ação e passagem automática da vez OK')
+ }
  // O alvo explícito é a milícia. O ataque não pode atingir o outro jogador.
  {
   const f=structuredClone(g);f.areas[0].mil=true

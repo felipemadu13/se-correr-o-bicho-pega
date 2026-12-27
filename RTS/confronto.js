@@ -43,7 +43,14 @@ export function detail(g,e){
  const b=e.battle
  const list=[e.who,e.to].map(k=>sideName(g,k)+' · '+lossLabel(e,k))
  if(b.shield)list.push('Agripino Têxtil bloqueou o ataque')
- if(b.intervention>=0)list.push('Intervenção de '+sideName(g,b.intervention)+' (+1 para cada lado)')
+ if(b.intervention>=0)list.push('Intervenção de '+sideName(g,b.intervention))
+ if(b.attackerLoss){
+  const losses=[b.attackerLoss,b.defenderLoss]
+  const source=fn=>losses.map(l=>l?fn(l):'–').join(' / ')
+  list.push('Baixas diretas (atacante / defesa) '+source(l=>l.men+l.machines))
+  if(b.intervention>=0)list.push('Intervenção '+source(l=>l.influence))
+  if(b.mil)list.push('Milícia '+source(l=>l.militia))
+ }
  if(b.extra)list.push('Cunha Metalúrgica (+1 no ataque)')
  list.push(outcome(g,e),awards(g,e))
  return list.filter(Boolean).join(' / ')
@@ -52,10 +59,10 @@ export function damageLabel(b,defending,limit){
  const rolls=defending?b.defenseRoll:b.attackRoll
  const extra=defending?0:b.extra
  const sum=rolls.reduce((a,v)=>a+v,extra)
- const terms=[rolls.join(' + ')]
+ const terms=[rolls.length?rolls.join(' + '):'Sem capangas']
  if(extra)terms.push('+1 da Cunha')
  if(sum>limit)terms.push('limite de '+limit)
- if(b.intervention>=0)terms.push('+1 da intervenção')
+ if(b.intervention>=0&&!b.attackerLoss)terms.push('+1 da intervenção')
  if(!defending&&b.shield)terms.push('bloqueado pela Agripino')
  return terms.join(' · ')
 }

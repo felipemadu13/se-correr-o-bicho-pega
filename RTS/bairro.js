@@ -274,6 +274,7 @@ export function scenery(kit){
    else if(green||kind==='suburb')tree(x+s*5.612,z+4.67,1.859)
   }
   const rear=z-6.771
+  kit.marco?.(w.id)
   switch(kind){
    case 'coast':lighthouse(x,rear);break
    case 'beach':
@@ -297,6 +298,7 @@ export function scenery(kit){
     for(let j=-1;j<=1;j++)house(x+2.562*j,rear+Math.abs(j)*.47,2.284,2.069,j===0||w.id===9&&j>0?2:1,palette[j+1],j===1?'slab':'tile')
     if(w.id===0)landmark.sun(x,rear+.34)
   }
+  kit.marco?.(null)
   for(const k of [-1,1]){
    const a=x+4.713*k,b=z-4.872
    if(w.sides[k>0?0:5]>=0)continue

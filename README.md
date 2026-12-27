@@ -28,7 +28,7 @@ Abra o arquivo Jogar.html gerado na raiz. Em Windows, o build também gera Jogar
 - RTS/cards.js, RTS/map.js — cartas e bairros.
 - Trilha/ — áudio usado pelo jogo.
 
-Os modelos GLB dos personagens são gerados a partir dos fontes com `node export-bicheiros.js` (na pasta RTS). O jogo já renderiza esses personagens sem precisar dos GLBs exportados.
+Os modelos usados na partida estão em [RTS/bicheiros-3d](RTS/bicheiros-3d) e [RTS/modelos](RTS/modelos). O build incorpora esses arquivos ao HTML para jogar offline.
 
 ## Colaborar
 

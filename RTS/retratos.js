@@ -1,16 +1,16 @@
 import {estudio} from './estudio.js'
-import {angles} from './bicheiros.js'
+import {angles,arquivos} from './acoes-bicheiros.js'
 import fotos from './retratos.json'
 
 export const retrato=(i,reaction=-1)=>`<canvas data-reaction="${reaction}" class="face cor-${i}" data-busto="${i}" width="256" height="256" aria-hidden="true"></canvas>`
-export const movimentos=['Repouso','Seleção','Vitória','Derrota','Negociação']
+export {movimentos} from './acoes-bicheiros.js'
 
 // Os nove cartões usam retratos renderizados do modelo. O ator em destaque
 // ganha o esqueleto articulado sem bloquear os turnos nem abrir outros contextos WebGL.
 export function galeria(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const cache=new Map(),pictures=new Map()
- let studio,worker,busy,waiting=null,serial=0,highlight=0
+ let studio,busy,waiting=null,serial=0,highlight=0
  function draw(c,image){
   const ctx=c.getContext('2d')
   ctx.clearRect(0,0,c.width,c.height)
@@ -27,30 +27,24 @@ export function galeria(){
   if(img.complete&&img.naturalWidth)paint()
   else img.addEventListener('load',paint,{once:true})
  }
- function next(){
+ async function next(){
   if(busy!==undefined||waiting===null)return
   const i=waiting;waiting=null
   if(cache.has(i))return
-  if(!worker){
-   const url=URL.createObjectURL(new Blob([__GERADOR__],{type:'text/javascript'}))
-   worker=new Worker(url);URL.revokeObjectURL(url)
-   worker.onmessage=async({data})=>{
-    try{
-     if(data.error)throw Error(data.error)
-     studio??=estudio()
-     const actor=await studio.load(data.bytes)
-     cache.set(data.i,actor)
-     if(cache.size>2){
-      const first=cache.keys().next().value
-      cache.get(first).dispose();cache.delete(first)
-     }
-    }catch(err){failure(data.i,err)}
-    finally{busy=undefined;next()}
-   }
-   worker.onerror=e=>{failure(busy,e);busy=undefined;worker.terminate();worker=null}
-  }
   busy=i
-  worker.postMessage(i)
+  try{
+   const raw=atob(document.getElementById('bicheiro-'+i).textContent)
+   const bin=new Uint8Array(raw.length)
+   for(let k=0;k<bin.length;k++)bin[k]=raw.charCodeAt(k)
+   studio??=estudio()
+   const actor=await studio.load(bin.buffer,i)
+   cache.set(i,actor)
+   if(cache.size>2){
+    const first=cache.keys().next().value
+    cache.get(first).dispose();cache.delete(first)
+   }
+  }catch(err){failure(i,err)}
+  finally{busy=undefined;next()}
  }
  const failures=new Set()
  function failure(i,e){console.error(e);failures.add(i)}
@@ -159,7 +153,7 @@ export function galeria(){
    draw(c,studio.draw(actor,i,{mode,yaw,clip,w:c.width,t:elapsed}))
    dirty=false
    if(!loaded){
-    loaded=true;c.dataset.live='1';status.hidden=true
+    loaded=true;c.dataset.live='1';c.dataset.ator=arquivos[i];status.hidden=true
    }
   }
   function animate(now){

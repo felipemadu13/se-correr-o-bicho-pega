@@ -14,6 +14,8 @@ const auto=await chromium.launch({executablePath,args:['--enable-unsafe-swiftsha
 try{
  const page=await auto.newPage()
  await page.addInitScript(()=>{
+  // Uma pausa gravada por versões antigas não deve silenciar uma nova sessão.
+  if(!localStorage.getItem('lagoa1987.mix'))localStorage.setItem('lagoa1987.mix',JSON.stringify({enabled:false,sound:true,music:67,effects:82}))
   const connect=AudioBufferSourceNode.prototype.connect
   AudioBufferSourceNode.prototype.connect=function(dest){
    const meter=this.context.createAnalyser()
@@ -31,7 +33,13 @@ try{
   return pcm.some(v=>Math.abs(v)>.005)
  },null,{timeout:15000})
  assert.match(await page.locator('[data-do="music"]').getAttribute('title'),/Avenida de Maio/)
- console.log('Abertura com sinal de áudio antes de qualquer interação OK')
+ assert.equal(await page.evaluate(()=>window.lagoaMusic.config.music),67)
+ console.log('Abertura com sinal de áudio antes de qualquer interação, mesmo após pausa antiga OK')
+ await page.evaluate(()=>window.lagoaMusic.setSound(false))
+ await page.reload()
+ await page.locator('[data-do="music"]').waitFor()
+ assert(await page.evaluate(()=>!window.lagoaMusic.config.sound&&!window.intro))
+ console.log('Som geral desligado continua salvo OK')
 }finally{await auto.close()}
 const browser=await chromium.launch({executablePath,args:['--enable-unsafe-swiftshader','--autoplay-policy=document-user-activation-required']})
 try {
@@ -75,7 +83,7 @@ try {
  await expectTrack(1)
  await click('pause')
  await click('music')
- await page.waitForFunction(()=>window.tracks.at(-1).node.context.state==='running'&&JSON.parse(localStorage.getItem('lagoa1987.mix')).enabled===false)
+ await page.waitForFunction(()=>window.tracks.at(-1).node.context.state==='running'&&!window.lagoaMusic.config.enabled&&!window.lagoaMusic.playing())
  const before=await page.evaluate(()=>window.effects)
  await click('close')
  assert(await page.evaluate(()=>window.effects)>before)

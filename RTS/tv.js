@@ -79,7 +79,7 @@ export function transmissao({btn,icon,music}){
   const title='<h2>DEU <span>ZEBRA?</span></h2>'
   const payout=p.paidBusiness
   const detail=payout&&(payout.cash||payout.prestige)?`<div class="business-tax">Das suas empresas • + R$ ${payout.cash} e +${payout.prestige} de prestígio</div>`:''
-  if(note)return title+score+detail+`<h3>Quanto vai apostar?</h3>
+  if(note)return title+score+detail+(p.paidMilitia?'<div class="business-tax">Milícia · +'+p.paidMilitia+' na trilha</div>':'')+`<h3>Quanto vai apostar?</h3>
    <p>Acerte quantas bolas listradas vão sair. Você leva a banca e um bônus igual à sua aposta.</p>
    <div class="stakes">${[1,2,5].map(n=>btn('bet:'+n,moeda(n),'primary','',p.money<n)).join('')}</div>
    ${btn('bet:0','Passar nesta rodada','tvskip')}
