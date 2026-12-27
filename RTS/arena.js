@@ -1,12 +1,11 @@
 import * as T from 'three'
-import {colors,wards} from './map.js'
+import {colors,wards,militiaColor} from './map.js'
 import {attackAt,replyAt,militiaAt,losses} from './confronto.js'
 
 const {sin,cos,PI,min,max,abs}=Math
 const {lerp,smoothstep}=T.MathUtils
 const ramp=(a,b,t)=>smoothstep(t,a,b)
 const pulse=(t,at,width)=>Math.exp(-(((t-at)/width)**2))
-const militia=0x506145
 
 // A aproximação usa a praça original e não altera o ângulo ou o zoom salvos pelo jogador.
 export function arena(world,camera){
@@ -77,7 +76,7 @@ export function arena(world,camera){
   const w=wards[e.id],before=e.before[e.id],b=e.battle
   const start=ramp(.029,.174,t),finish=ramp(.627,.814,t),center=w.z+1.86
   aim(w,t)
-  const color=k=>k<0?militia:colors[g.players[k].team]
+  const color=k=>k<0?militiaColor:colors[g.players[k].team]
   function squad(k,side){
    const offense=side===-1,own=offense?attackAt:replyAt,other=offense?replyAt:attackAt
    const units=k<0?1:before.units[k],slots=k<0?0:before.slots[k]
@@ -110,7 +109,7 @@ export function arena(world,camera){
     const stance=.038*guard+.178*lunge-.183*recoil
     const fall=lerp(stance,-1.408,down)
     const lift=.094*abs(pace)+.13*recoil
-    man(x,z,color(k),.114+lift,size*(1-fade),yaw,fall,pace,j+Math.max(0,k),{
+    man(x,z,color(k),.114+lift,size*(1-fade),yaw,fall,pace,k<0?-1:j+k,{
      strike:-.798*guard-1.145*lunge+.61*recoil,
      guard:-.51*guard-.272*lunge-.412*recoil
     })
@@ -130,7 +129,7 @@ export function arena(world,camera){
   squad(e.who,-1);squad(e.to,1)
   if(before.mil&&e.to!==-1){
    const wave=b.mil?pulse(t,militiaAt,.042):0
-   man(w.x,w.z-1.812+wave*.28,militia,.114,1.217,0,.11*wave,0,1,{strike:-1.61*wave,guard:-.457*wave})
+   man(w.x,w.z-1.812+wave*.28,militiaColor,.114,1.217,0,.11*wave,0,-1,{strike:-1.61*wave,guard:-.457*wave})
   }
   impact(2,w.x,1.65,center,b.mil?(t-militiaAt)/.107:-1)
   // Os demais grupos da praça permanecem como observadores, fora das duas filas.

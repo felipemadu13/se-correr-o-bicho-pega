@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test.js && node test-negocios.js && node test-mapa.js",
+    "test": "node test.js && node test-regras.js && node test-negocios.js && node test-mapa.js",
     "build": "node build.js",
+    "site": "node build.js && node site.mjs",
     "modelos": "node export-bicheiros.js && node elenco.mjs",
-    "interface": "node check-batalha.js && node check-bicheiros.js && node check.js && node check-graphics.js && node check-tv.js && node check-negocios.js && node check-music.js"
+    "interface": "node check-batalha.js && node check-milicia.js && node check-bicheiros.js && node check.js && node check-graphics.js && node check-tv.js && node check-negocios.js && node check-music.js && node check-regras.js"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.1",

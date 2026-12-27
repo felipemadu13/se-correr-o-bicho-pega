@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core'
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {elenco} from './bicheiros.js'
+import {arquivos} from './acoes-bicheiros.js'
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const out='../.oficina/animados/'
 mkdirSync(out,{recursive:true})
@@ -25,7 +26,7 @@ try{
  window.cast=async ([id,data,clip,mode])=>{
   const raw=atob(data),buf=new Uint8Array(raw.length)
   for(let j=0;j<buf.length;j++)buf[j]=raw.charCodeAt(j)
-  const actor=await app.load(buf.buffer)
+  const actor=await app.load(buf.buffer,id)
   const x=(id%3)*w,y=Math.floor(id/3)*h
   const image=app.draw(actor,id,{w:w*1.5,h:h*1.5,clip,t:[.362,1.54,2.25,1.7,2.12][clip],mode})
   ctx.fillStyle='#151424';ctx.fillRect(x,y,w,h)
@@ -50,14 +51,13 @@ try{
  const clip=Number(process.argv[2]||0),mode=Number(process.argv[3]||0)
  const thumbs=[]
  for(const {i,name} of elenco){
-  const file=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll(' ','-')+'.glb'
-  const data=readFileSync('../Personagens/'+file).toString('base64')
+  const data=readFileSync('bicheiros-3d/'+arquivos[i]+'.glb').toString('base64')
   thumbs.push(await page.evaluate(a=>window.cast(a),[i,data,clip,mode]))
  }
  const jpeg=Buffer.from(await page.evaluate(()=>window.poster()),'base64')
  writeFileSync(out+'cast'+clip+mode+'.jpg',jpeg)
  if(!clip&&!mode){
-  writeFileSync('../Personagens/Personagens-3D.jpg',jpeg)
+  writeFileSync('bicheiros-3d/Elenco.jpg',jpeg)
   writeFileSync('retratos.json',JSON.stringify(thumbs))
  }
 }finally{await browser.close()}

@@ -1,27 +1,37 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {elenco,angles} from './bicheiros.js'
+import {acoes,angles} from './acoes-bicheiros.js'
 import {studio,frame} from './Nelsinho/luz.js'
 import {lagoa} from './Nelsinho/lagoa.js'
-import {acabamento} from './Nelsinho/palco.js'
 
 export function estudio(){
  const canvas=document.createElement('canvas')
  const {scene,camera,renderer}=studio(canvas,512,512,1)
  const paint=lagoa(scene),loader=new GLTFLoader()
  let bg=null
- const load=async bytes=>{
-  const {scene:model,animations}=await loader.parseAsync(bytes,'')
+ const load=async (bytes,i)=>{
+  const {scene:model,animations:[gesto]}=await loader.parseAsync(bytes,'')
+  const animations=acoes(model,gesto,i)
+  const bounds=new T.Box3().setFromObject(model,true)
+  const scale=12.6/(bounds.max.y-bounds.min.y)
+  model.scale.setScalar(scale)
+  model.position.y=-11.25-bounds.min.y*scale
   const mixer=new T.AnimationMixer(model)
   const actions=animations.map(a=>mixer.clipAction(a))
   model.traverse(o=>{
    if(!o.isMesh)return
-   acabamento(o.material);o.castShadow=!o.material.transparent;o.receiveShadow=true;o.frustumCulled=false
+   const m=o.material
+   m.roughness=.86;m.metalness=0
+   if(m.map)m.map.anisotropy=4
+   o.castShadow=o.receiveShadow=true;o.frustumCulled=false
   })
   function dispose(){
    mixer.stopAllAction();mixer.uncacheRoot(model)
    model.traverse(o=>{
-    if(o.isMesh){o.geometry.dispose();o.material.dispose();o.skeleton.dispose()}
+    if(o.isMesh){
+     o.geometry.dispose();o.material.map?.source.data?.close?.()
+     o.material.map?.dispose();o.material.dispose();o.skeleton?.dispose()
+    }
    })
   }
   return {model,actions,animations,mixer,dispose}
@@ -32,11 +42,11 @@ export function estudio(){
   if(!city)scene.background=null
   if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false)
   camera.aspect=w/h
-  const crown=elenco[i].top-1.2
-  let [center,size]=mode===2?[[0,-5+.5*crown,0],14.25+crown]:
-   mode===1?[[0,-.24+.43*crown,0],3.21+crown]:
-   mode===3?[[0,-.271+.29*crown,.2],3.38+.75*crown]:
-   [[i===0?-.14:0,-1.8+.42*crown,.32],Math.max(6.71+crown,6.18/camera.aspect)]
+  const crown=i===6?1.05:i===4||i===8?.27:0
+  let [center,size]=mode===2?[[0,-5,0],14.25]:
+   mode===1?[[0,-.11-.5*crown,.25],3.48+crown]:
+   mode===3?[[0,-.31-.5*crown,.21],3.93+crown]:
+   [[0,-1.61-.5*crown,.32],Math.max(6.56+crown,6.18/camera.aspect)]
   if(i===2&&mode===0)size+=.41
   frame(camera,center,size,-yaw,.006)
   mixer.stopAllAction();actions[clip].play();mixer.setTime(t)

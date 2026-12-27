@@ -1,13 +1,13 @@
 export const bosses=[
  ['Nelsinho','Descobre a primeira bola do globo e ganha 3 pontos por acerto.'],
  ['Nilton','Recebe R$ 3 a mais por rodada e ganha 1 ponto por negócio comprado.'],
- ['Eurico','Coloca milícia por R$ 1. Ganha 2 pontos por bairro com milícia sob seu controle a cada pagamento.'],
- ['Simone','Pode atacar de novo por R$ 5 sem ordem. Cada vitória seguida depois da primeira vale 2 pontos extras.'],
- ['Chicão','Tem força extra no ataque. Causar 4 danos em um ataque vale 3 pontos.'],
+ ['Eurico','Coloca milícia por R$ 1. Ganha 1 ponto por bairro que controla com milícia e capanga, até 2 por rodada.'],
+ ['Simone','Pode repetir um ataque imediatamente por R$ 5 sem gastar ação. Cada vitória seguida contra famílias no turno vale +2 após a primeira.'],
+ ['Chicão','Rola dois dados no ataque. Retirar ao menos 4 peças rivais por dano próprio em um ataque vale 3 pontos.'],
  ['Dona Beth','Tem força extra na defesa. Ganha 1 ponto quando se defende sem sofrer dano.'],
- ['Tieta','Ao eliminar o último capanga rival de um bairro, ganha 1 prestígio. Pode trocar 2 de prestígio por 1 ponto.'],
- ['Ceará','Paga R$ 3 a menos nos negócios. Cada nova rede completa vale 5 pontos na trilha.'],
- ['Sandra','Pode intervir em um bairro e somar 1 de dano a cada lado no próximo confronto entre rivais. Ganha 3 pontos se ninguém sobreviver.']
+ ['Tieta','Ganha 1 prestígio ao eliminar diretamente o último capanga rival do bairro. Troca 2 prestígios por 1 na trilha (−3 no total).'],
+ ['Ceará','Paga R$ 3 a menos nos negócios. A primeira rede de cada cor vale 5 pontos na trilha.'],
+ ['Sandra','Marca um bairro. No próximo combate entre rivais com capangas, ambos sofrem +1. Em duelo, ativa ao se defender. Ganha 3 pontos se todos os envolvidos caírem.']
 ]
 export const collections=['Vermelha','Azul','Amarela','Preta','Verde','Rosa','Coringa']
 export const bonuses=[5,5,10,10,15,15]
@@ -34,12 +34,12 @@ export const shops=[
  ['AAF Arquitetura',10,4,2,0,0,'Desconto de R$ 5 na próxima compra.'],
  ['Imobiliária Santana',35,6,0,0,0,'Permite comprar um negócio rival pelo valor original.'],
  ['Vitoriano Mall',38,6,0,10,3],
- ['Laticínios Aires',9,5,1,0,0,'Converte até 3 capangas rivais em um bairro disputado, uma vez por rodada.'],
+ ['Laticínios Aires',9,5,1,0,0,'Converte até 3 capangas rivais uma única vez. Use agora ou guarde para depois, sem ação extra.'],
  ['Lima e Pinheiro Financeira',15,5,3,0,0,'Cobre R$ 5 de cada rival. Quem não pagar perde até 2 capangas.'],
  ['Tavares Produtos Agrícolas',21,5,5,3],
  ['Botafogo Lanches',8,5,2,1],
  ['JC Construtora',35,6,0,0,0,'Permite comprar um negócio rival pelo valor original.']
-].map(([name,cost,color,pv,income,prestige=0,effect],id)=>({id,name,cost,color,pv,income,prestige,recurring:!!(income||prestige||[13,14,22].includes(id)),effect:effect||[income&&'+ R$ '+income,prestige&&'+'+prestige+' de prestígio'].filter(Boolean).join(' e ')+' por rodada.'}))
+].map(([name,cost,color,pv,income,prestige=0,effect],id)=>({id,name,cost,color,pv,income,prestige,recurring:!!(income||prestige||[13,14].includes(id)),effect:effect||[income&&'+ R$ '+income,prestige&&'+'+prestige+' de prestígio'].filter(Boolean).join(' e ')+' por rodada.'}))
 export function benefit(p,c){
  switch(c.id){
   case 12:return p.shield?'Proteção pronta':'Proteção usada'
@@ -47,7 +47,7 @@ export function benefit(p,c){
   case 17:return p.free?'Movimento disponível':'Movimento usado'
   case 19:return p.discount?'R$ 5 de desconto disponível':'Desconto usado'
   case 20:case 26:return p.bid?'Aquisições disponíveis • '+p.bid:'Aquisição usada'
-  case 22:return p.converted?'Renova na próxima rodada':'Conversão disponível'
+  case 22:return p.conversion?'Uso guardado':'Sem uso disponível'
   default:return c.recurring?'Ativo':'Efeito aplicado'
  }
 }

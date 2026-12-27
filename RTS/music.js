@@ -1,8 +1,8 @@
-import {scores,zebraWinner} from './game.js'
+import {winners,zebraWinner} from './game.js'
 
 export function musicScene(game,menu,rolling=false){
  if(menu)return 'opening'
- if(game.finished)return scores(game)[0].p.id===0?'prize':'map'
+ if(game.finished)return winners(game).some(p=>p.id===0)?'prize':'map'
  if(game.draw){
   if(rolling||game.draw.step!=='result')return 'studio'
   if(zebraWinner(game.draw)===0)return 'prize'
@@ -23,19 +23,21 @@ export function createMusic(onError){
  const config={sound:true,enabled:true,music:78,effects:82}
  try{
   const data=JSON.parse(localStorage.getItem(pref))
-  for(const key in config)if(typeof data?.[key]===typeof config[key])config[key]=data[key]
+  // Pausar vale apenas nesta sessão. O botão geral de som e os volumes continuam salvos.
+  for(const key of ['sound','music','effects'])if(typeof data?.[key]===typeof config[key])config[key]=data[key]
  }catch{}
  const save=()=>{try{localStorage.setItem(pref,JSON.stringify(config))}catch{}}
  const buffers=new Map()
  const running=()=>config.sound&&!document.hidden&&context?.state==='running'
  const playing=()=>config.enabled&&running()&&!!voice
- const waiting=()=>config.sound&&!document.hidden&&context?.state==='suspended'
+ const waiting=()=>config.sound&&!document.hidden&&context?.state!=='running'
  const current=()=>scene==='map'&&context?.currentTime<celebrateUntil?'capture':scene
  const title=()=>cues[current()].title
  function load(id){
   if(!buffers.has(id)){
    const encoded=document.getElementById(id).textContent.trim()
-   const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0))
+   const binary=atob(encoded),bytes=new Uint8Array(binary.length)
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)
    buffers.set(id,context.decodeAudioData(bytes.buffer))
   }
   return buffers.get(id)
@@ -116,7 +118,8 @@ export function createMusic(onError){
     masterBus.connect(compressor);effectsBus.connect(compressor);compressor.connect(context.destination)
     volumes()
     context.onstatechange=()=>{if(context.state==='running')mix()}
-    for(const id of ['avenida',...Object.keys(levels)])load(id).catch(()=>buffers.delete(id))
+    // A abertura já está disponível antes dos modelos. Os efeitos chegam depois.
+    load('avenida').catch(()=>buffers.delete('avenida'))
    }
    if(context.state==='running')mix()
    else context.resume().then(mix).catch(err=>{if(err.name!=='NotAllowedError')onError()})
@@ -136,15 +139,20 @@ export function createMusic(onError){
   sync()
  }
  document.addEventListener('keydown',unlock,true)
+ document.addEventListener('pointerdown',unlock,true)
  document.addEventListener('pointerup',unlock,true)
  document.addEventListener('touchend',unlock,{capture:true,passive:true})
  document.addEventListener('visibilitychange',sync)
  window.addEventListener('pageshow',sync)
+ window.addEventListener('focus',()=>{if(waiting())sync()})
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(context&&config.sound)for(const id of Object.keys(levels))load(id).catch(()=>buffers.delete(id))
+ },{once:true})
  sync()
  return {
   playing,waiting,title,update,sync,fx,stopRoll,config,
   setVolume(bus,n){config[bus]=n;volumes();save()},
   setSound(value){config.sound=value;if(!value)stopRoll();save();sync()},
-  toggle(){config.enabled=!playing();volumes();save();sync()}
+  toggle(){config.enabled=!playing();volumes();sync()}
  }
 }

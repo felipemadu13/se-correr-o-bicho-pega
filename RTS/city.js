@@ -1,7 +1,7 @@
 import * as T from 'three'
-import {wards,inside,colors} from './map.js'
+import {wards,inside,colors,militiaColor} from './map.js'
 import {owner} from './game.js'
-import {figurines} from './capanga.js'
+import {elenco} from './higgsfield.js'
 import {arena} from './arena.js'
 import {attackAt,replyAt,militiaAt,resultAt} from './confronto.js'
 import {board} from './tabuleiro.js'
@@ -23,7 +23,7 @@ export function city(canvas,onAction=()=>{}){
  fill.position.set(42,49,-73)
  const sky=new T.HemisphereLight(0xe0f1ff,0xf2c298,1.52)
  world.add(sun,fill,sky)
- const {rings,mat,pad,territories,animate}=board(world)
+ const {rings,mat,pad,territories,animate}=board(world,()=>{renderer.shadowMap.needsUpdate=true;redraw=true})
  const teams=wards.map(()=>-1)
  let night=false
  function setNight(on){
@@ -37,7 +37,7 @@ export function city(canvas,onAction=()=>{}){
  }
  const block=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.5,.5,1,48)
  const o=new T.Object3D()
- const figures=figurines(world),duel=arena(world,camera)
+ const figures=elenco(world,()=>{redraw=true}),duel=arena(world,camera)
  let ix=0
  const parts=[
   [pad,0,.009,0,1.62,1,1.46,0xffffff,mat.shade],
@@ -114,7 +114,7 @@ export function city(canvas,onAction=()=>{}){
   tmp.set(x,y,z).project(camera);return [(tmp.x+1)*W/2,(1-tmp.y)*H/2]
  }
  // Distância extra para a placa deixar livres as silhuetas dos pontos de referência.
- const skyline=[2.56,3.45,.93,3.46,2.38,2.12,4.08,3.9,4.51,1.97,2.1,2.41,3.68,2.27,1.78]
+ const skyline=[2.88,3.84,2.34,3.46,2.38,2.12,4.08,3.9,4.51,1.97,2.1,2.41,3.68,2.27,1.78]
  function label(w){
   const [x,y]=project(w.x,w.z)
   const tall=skyline[w.id]*Math.max(0,Math.cos(angle))*Math.min(1,scale/9)
@@ -293,7 +293,7 @@ export function city(canvas,onAction=()=>{}){
      machine(w.x+offset+(machineIndex-(machineCount-1)*.5)*2.134,w.z-1.86,c)
     }
    }
-   if(b.mil)man(w.x+4.94,w.z-.3,0x414d42,.114,1.45)
+   if(b.mil)man(w.x+4.94,w.z-.3,militiaColor,.114,1.45,0,0,0,-1)
   }
   function machine(cx,cz,c,size=1,tilt=0){
    const sn=Math.sin(tilt),cs=Math.cos(tilt)

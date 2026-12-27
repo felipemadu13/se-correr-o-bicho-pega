@@ -1,6 +1,6 @@
 import {chromium} from 'playwright-core'
 import {strict as assert} from 'node:assert'
-import {game,endTurn,completeReview} from './game.js'
+import {game,endTurn,completeReview,odds} from './game.js'
 import {join} from 'node:path'
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']})
 const errors=[]
@@ -29,7 +29,16 @@ try{
  await page.locator('#drum canvas').waitFor()
  await shot('bet')
  await click('bet:2')
+ const checkNeutral=async()=>{
+  assert.doesNotMatch(await page.locator('#tvdata').innerHTML(),/sem chance|impossível|impossible|unlikely|zero-chance|probabilidade|%/i)
+  const choices=await page.locator('.predictions button').evaluateAll(nodes=>nodes.map(b=>[b.className,b.title,b.getAttribute('aria-label'),b.disabled]))
+  assert.deepEqual(choices,[0,1,2,3,4].map(i=>{
+   const label=i===1?'1 zebra':i+' zebras'
+   return ['forecast',label,label,false]
+  }))
+ }
  const checkGuesses=async()=>{
+  await checkNeutral()
   assert.deepEqual(await page.locator('.forecast').allTextContents(),['0','1','2','3','4'])
   assert.doesNotMatch(await page.locator('#tvdata').innerHTML(),/%|chances calculadas|impossible|restam|restantes|pista do Nelsinho|Avestruz/i)
   assert.equal(await page.locator('#rack .orb').count(),1)
@@ -79,6 +88,19 @@ try{
  await click('guess:2')
  assert.deepEqual(await page.locator('#rack .orb span').allTextContents(),['02','01','03','04'])
  await click('advance')
+ // Mesmo quando 3 e 4 não podem sair, toda escolha livre tem a mesma apresentação.
+ const few=structuredClone(g)
+ few.deck=[1,3,5,7,0,2]
+ await load(few);await click('bet:2')
+ assert.deepEqual(odds(await state()).slice(3),[0,0])
+ await checkNeutral()
+ await shot('sorteio-sem-dicas')
+ await page.setViewportSize({width:390,height:844})
+ await checkNeutral()
+ await shot('sorteio-sem-dicas-celular')
+ await click('guess:4');assert.equal((await state()).draw.guesses[0],4)
+ await click('advance')
+ await page.setViewportSize({width:1366,height:768})
  await load(g);await click('bet:0')
  assert.equal(await page.locator('[data-do="skip"]').count(),0)
  await click('advance');assert.equal((await state()).cycle,2)

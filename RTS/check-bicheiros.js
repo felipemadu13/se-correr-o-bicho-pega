@@ -2,6 +2,7 @@ import {chromium} from 'playwright-core'
 import {strict as assert} from 'node:assert'
 import {join} from 'node:path'
 import {bosses} from './cards.js'
+import {arquivos} from './acoes-bicheiros.js'
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--mute-audio']})
 const errors=[]
 try{
@@ -20,6 +21,8 @@ try{
  const save=()=>page.evaluate(()=>localStorage.getItem('lagoa1987.tbs1'))
  await page.goto(process.env.GAME_URL||new URL('../Jogar.html',import.meta.url).href)
  await page.locator('.portrait canvas').waitFor()
+ assert.equal(await page.locator('[id^="bicheiro-"][type="application/octet-stream"]').count(),9)
+ await page.waitForFunction(()=>document.querySelector('.portrait canvas').toDataURL().length>18000)
  await page.evaluate(()=>document.fonts.ready)
  await shot('inicio')
  await click('pick')
@@ -34,8 +37,10 @@ try{
   assert.equal(await stage.getAttribute('data-modelo'),String(j))
   assert.equal(await page.locator('.dialog h2').innerText().then(s=>s.toUpperCase()),bosses[j][0].toUpperCase())
   await ready()
+  assert.equal(await stage.getAttribute('data-ator'),arquivos[j])
   assert.equal(await page.locator('[data-clip]').count(),5)
   console.log('3D',bosses[j][0])
+  if(j===0)await shot('nelsinho')
   if(j===6)await shot('tieta')
   if(j===3||j===6||j===8)await shot('retrato'+j)
   if(j===0||j===6){

@@ -69,8 +69,9 @@ for(const [id,[cost,pv,money,honor]] of expected.entries()){
   if(id===14)assert.equal(p.taxi,true)
   if(id===17)assert.equal(p.free,0)
   if(id===18)assert.equal(g.last.bets[1]===0,j===0)
-  if(id===22&&j===0){
-   ok(g,0,'convert',0,1,1);assert.deepEqual(g.areas[0].units,[10,0]);assert.equal(p.orders,3)
+  if(id===22){
+   assert.ok(order(g,0,'convert',0,1,1),'Conversão não pode renovar')
+   assert.deepEqual(g.areas[0].units,[8,2]);assert.equal(p.orders,3)
   }
  }
 }

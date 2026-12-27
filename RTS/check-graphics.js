@@ -42,7 +42,7 @@ try{
  await page.reload()
  await page.locator('[data-do="lighting"][aria-label="Ver de dia"]').waitFor()
  await click('continue')
- assert.equal(JSON.parse(await state()).areas[0].slots[0],1)
+ assert.equal(JSON.parse(await state()).areas[game(4).players[0].home].slots[0],1)
  await page.setViewportSize({width:390,height:844})
  await shot('celular')
  await click('lighting')
