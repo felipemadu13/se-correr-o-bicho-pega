@@ -2,7 +2,7 @@
 
 [Jogue no navegador](https://felipemadu13.github.io/se-correr-o-bicho-pega/). A música começa na abertura quando o navegador permite. Se a trilha não tocar, clique na tela ou pressione Enter.
 
-Para retomar uma partida salva, abra o jogo no mesmo endereço, navegador e perfil. Para jogar offline, baixe [Jogar.html](Jogar.html). No Windows, você também pode usar [Jogar com som.cmd](Jogar%20com%20som.cmd) na mesma pasta. O atalho usa um perfil separado, com salvamentos próprios. O jogo é para uma pessoa contra uma a três famílias controladas pelo computador. Todo o dinheiro é fictício.
+Para retomar uma partida salva, abra o jogo no mesmo endereço, navegador e perfil. Para jogar offline, gere a versão independente seguindo as [instruções do projeto](README.md#desenvolver) e abra o HTML gerado. No Windows, você também pode usar [Jogar com som.cmd](Jogar%20com%20som.cmd) na mesma pasta. O atalho usa um perfil separado, com salvamentos próprios. O jogo é para uma pessoa contra uma a três famílias controladas pelo computador. Todo o dinheiro é fictício.
 
 ## Mapa hexagonal
 
@@ -40,7 +40,7 @@ Clique em **Escolher** na ficha ou diretamente no cartão da seleção para defi
 
 Os nove modelos 3D dos bicheiros estão em [RTS/bicheiros-3d](RTS/bicheiros-3d). Os modelos dos capangas, da milícia e dos bairros ficam em [RTS/modelos](RTS/modelos).
 
-Os modelos e os retratos estão incorporados ao HTML. Se você substituir os modelos, execute `node elenco.mjs` na pasta RTS com as dependências instaladas e o Chrome disponível para atualizar os retratos. Em seguida, execute `npm run build` para atualizar o jogo.
+A versão online carrega os modelos do próprio site. A versão independente inclui os modelos e os retratos. Se você substituir os modelos, execute `node elenco.mjs` na pasta RTS com as dependências instaladas e o Chrome disponível para atualizar os retratos. Em seguida, execute `npm run build` para atualizar o jogo.
 
 ## Capangas
 
@@ -54,7 +54,7 @@ O jogo monta as três variações a partir de [capanga.js](RTS/capanga.js). Subs
 
 Os efeitos de seleção, compra, recrutamento, movimento, confronto, giro e saída das bolas usam recortes das duas gravações do projeto. A música baixa por um instante para dar destaque ao giro e aos impactos.
 
-O jogo tenta tocar a abertura assim que o arquivo é aberto. Se o navegador pedir uma interação, toque na tela ou pressione **Enter**. No Windows, use **Jogar.exe** para iniciar com reprodução automática no perfil do jogo. Durante a partida, pressione **Espaço** para ajustar os volumes de trilha e efeitos. **Pausar trilha** vale até reabrir o jogo. Os volumes e a opção **Desligar som** ficam salvos.
+O jogo tenta tocar a abertura assim que o arquivo é aberto. Se o navegador pedir uma interação, toque na tela ou pressione **Enter**. No Windows, depois de gerar a versão independente, use **Jogar.exe** para iniciar com reprodução automática no perfil do jogo. Durante a partida, pressione **Espaço** para ajustar os volumes de trilha e efeitos. **Pausar trilha** vale até reabrir o jogo. Os volumes e a opção **Desligar som** ficam salvos.
 
 ## Turnos e rodadas
 
